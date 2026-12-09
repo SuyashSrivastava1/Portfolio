@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getVisibleNavItems } from '../data/navigation';
+import { pages } from '../data/pages';
 import { profile } from '../data/profile';
 import { SocialLinks } from './SocialLinks';
 
@@ -42,7 +43,7 @@ export function Footer() {
 
         <div className="mt-8 border-t border-hairline pt-6 text-xs text-muted">
           <p>
-            © {year} {profile.name}. Built with React, TypeScript, and Tailwind CSS.
+            © {year} {profile.name}. {pages.footer.builtWith}
           </p>
         </div>
       </div>

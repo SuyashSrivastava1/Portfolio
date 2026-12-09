@@ -7,6 +7,7 @@ import { ResumeButton } from '../components/ResumeButton';
 import { SectionHeading } from '../components/SectionHeading';
 import { SocialLinks } from '../components/SocialLinks';
 import { experiences } from '../data/experience';
+import { pages } from '../data/pages';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { publications, researchInterests } from '../data/research';
@@ -19,8 +20,8 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function Home() {
   useDocumentMeta({
-    title: `${profile.name} — Computer Science Undergraduate & Engineer`,
-    description: profile.supportingSentence,
+    title: pages.home.meta.title,
+    description: pages.home.meta.description,
     path: '/',
   });
 
@@ -48,10 +49,10 @@ export default function Home() {
     featuredExperiences.length > 0;
 
   const primaryCta = siteConfig.tabs.projects
-    ? { label: 'Explore My Work', to: '/projects' }
+    ? { label: pages.home.primaryCtaLabels.projects, to: '/projects' }
     : siteConfig.tabs.research
-      ? { label: 'Explore Research', to: '/research' }
-      : { label: 'About Me', to: '/about' };
+      ? { label: pages.home.primaryCtaLabels.research, to: '/research' }
+      : { label: pages.home.primaryCtaLabels.about, to: '/about' };
 
   return (
     <PageTransition>
@@ -97,13 +98,13 @@ export default function Home() {
                 ) : (
                   <div className="flex aspect-4/5 flex-col items-center justify-center border border-hairline bg-subtle p-6 text-center">
                     <span className="font-serif text-3xl font-semibold text-ink">
-                      SS
+                      {profile.monogram}
                     </span>
                     <span className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">
-                      Portrait Placeholder
+                      {pages.common.portraitPlaceholderLabel}
                     </span>
                     <span className="mt-1 text-xs text-muted">
-                      Add photo in <code>public/profile/</code>
+                      {pages.common.portraitPlaceholderHint}
                     </span>
                   </div>
                 )}
@@ -138,15 +139,15 @@ export default function Home() {
         <section className="border-t border-hairline">
           <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
             <SectionHeading
-              eyebrow="Research Focus"
-              title="Research Interests"
-              description="Foundational areas I am studying and exploring."
+              eyebrow={pages.home.researchInterests.eyebrow}
+              title={pages.home.researchInterests.title}
+              description={pages.home.researchInterests.description}
               action={
                 <Link
                   to="/research"
                   className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-colors hover:text-accent-hover"
                 >
-                  <span>View research page</span>
+                  <span>{pages.home.researchInterests.actionLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               }
@@ -176,15 +177,15 @@ export default function Home() {
         <section className="border-t border-hairline">
           <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
             <SectionHeading
-              eyebrow="Selected Work"
-              title="Featured Projects"
-              description="Software systems, web platforms, and embedded hardware."
+              eyebrow={pages.home.featuredProjects.eyebrow}
+              title={pages.home.featuredProjects.title}
+              description={pages.home.featuredProjects.description}
               action={
                 <Link
                   to="/projects"
                   className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-colors hover:text-accent-hover"
                 >
-                  <span>All projects</span>
+                  <span>{pages.home.featuredProjects.actionLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               }
@@ -207,22 +208,22 @@ export default function Home() {
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div className="max-w-2xl">
                   <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                    Academic Inquiry
+                    {pages.home.researchSnapshot.eyebrow}
                   </p>
                   <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
-                    Research &amp; Manuscripts
+                    {pages.home.researchSnapshot.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-secondary">
                     {visiblePublications.length > 0
-                      ? `${visiblePublications.length} verified manuscript(s) listed.`
-                      : 'Currently focused on undergraduate coursework, literature review, and early-stage research exploration. Manuscripts are listed only after submission status verification and supervisor approval.'}
+                      ? `${visiblePublications.length} ${pages.home.researchSnapshot.verifiedCountSuffix}`
+                      : pages.home.researchSnapshot.emptySummary}
                   </p>
                 </div>
                 <Link
                   to="/research"
                   className="inline-flex shrink-0 items-center gap-2 rounded-md border border-hairline bg-subtle px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-strong"
                 >
-                  <span>Explore Research</span>
+                  <span>{pages.home.researchSnapshot.actionLabel}</span>
                   <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
                 </Link>
               </div>
@@ -236,14 +237,14 @@ export default function Home() {
         <section className="border-t border-hairline">
           <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
             <SectionHeading
-              eyebrow="Roles &amp; Mentoring"
-              title="Experience"
+              eyebrow={pages.home.experienceSnapshot.eyebrow}
+              title={pages.home.experienceSnapshot.title}
               action={
                 <Link
                   to="/experience"
                   className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-colors hover:text-accent-hover"
                 >
-                  <span>Full timeline</span>
+                  <span>{pages.home.experienceSnapshot.actionLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               }
@@ -264,9 +265,9 @@ export default function Home() {
           <section className="border-t border-hairline">
             <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
               <SectionHeading
-                eyebrow="Ongoing Learning"
-                title="What I Am Exploring"
-                description="Topics I am actively studying and building intuition around."
+                eyebrow={pages.home.currentlyExploring.eyebrow}
+                title={pages.home.currentlyExploring.title}
+                description={pages.home.currentlyExploring.description}
               />
 
               <div className="divide-y divide-hairline border-y border-hairline">
@@ -295,11 +296,10 @@ export default function Home() {
             <div className="flex flex-col justify-between gap-6 border border-hairline bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="max-w-xl">
                 <h2 className="font-serif text-2xl font-semibold text-ink">
-                  Let&apos;s connect.
+                  {pages.home.contactCta.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-secondary">
-                  Interested in research, engineering, or meaningful technical
-                  collaboration? Feel free to get in touch.
+                  {pages.home.contactCta.description}
                 </p>
               </div>
 
@@ -309,7 +309,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-md border border-accent bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Email Me</span>
+                  <span>{pages.home.contactCta.emailLabel}</span>
                 </a>
                 <a
                   href={profile.linkedin}
@@ -318,7 +318,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-md border border-hairline bg-subtle px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-strong"
                 >
                   <Linkedin className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span>LinkedIn</span>
+                  <span>{pages.home.contactCta.linkedinLabel}</span>
                 </a>
                 <a
                   href={profile.github}
@@ -327,7 +327,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-md border border-hairline bg-subtle px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-strong"
                 >
                   <Github className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span>GitHub</span>
+                  <span>{pages.home.contactCta.githubLabel}</span>
                 </a>
               </div>
             </div>

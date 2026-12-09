@@ -1,15 +1,15 @@
 import { PageTransition } from '../components/PageTransition';
 import { ResumeButton } from '../components/ResumeButton';
 import { SectionHeading } from '../components/SectionHeading';
+import { pages } from '../data/pages';
 import { profile } from '../data/profile';
 import { siteConfig } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function About() {
   useDocumentMeta({
-    title: 'About',
-    description:
-      'Academic background, technical skills, and engineering philosophy of Suyash Srivastava at VIT Chennai.',
+    title: pages.about.meta.title,
+    description: pages.about.meta.description,
     path: '/about',
   });
 
@@ -19,10 +19,10 @@ export default function About() {
         {/* 1. Introduction */}
         <header className="max-w-3xl border-b border-hairline pb-10">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Background &amp; Perspective
+            {pages.about.header.eyebrow}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            About
+            {pages.about.header.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
             {profile.heroDescription}
@@ -32,8 +32,8 @@ export default function About() {
         {/* 2. Academic Background */}
         <section className="border-b border-hairline py-12">
           <SectionHeading
-            eyebrow="Education"
-            title="Academic Background"
+            eyebrow={pages.about.educationSection.eyebrow}
+            title={pages.about.educationSection.title}
           />
           <div className="border border-hairline bg-surface p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -54,10 +54,7 @@ export default function About() {
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-secondary">
-              Focusing on core computer science foundations—data structures and
-              algorithms, theoretical computer science, operating systems,
-              databases, and embedded systems—alongside practical software
-              engineering.
+              {profile.academicFocusSummary}
             </p>
           </div>
         </section>
@@ -65,9 +62,9 @@ export default function About() {
         {/* 3. Technical Skills (Grouped lists/tags only — no percentage bars) */}
         <section className="border-b border-hairline py-12">
           <SectionHeading
-            eyebrow="Tools &amp; Foundations"
-            title="Technical Skills"
-            description="Languages, frameworks, and hardware platforms I work with."
+            eyebrow={pages.about.skillsSection.eyebrow}
+            title={pages.about.skillsSection.title}
+            description={pages.about.skillsSection.description}
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -97,30 +94,23 @@ export default function About() {
         {/* 4. Beyond Academics */}
         <section className="border-b border-hairline py-12">
           <SectionHeading
-            eyebrow="Practice"
-            title="Beyond Academics"
+            eyebrow={pages.about.beyondAcademicsSection.eyebrow}
+            title={pages.about.beyondAcademicsSection.title}
           />
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="border border-hairline bg-surface p-5">
-              <h3 className="font-serif text-lg font-semibold text-ink">
-                Teaching &amp; Mentoring
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-secondary">
-                Supporting undergraduate peers as a University Teaching Assistant
-                has sharpened how I break down programming concepts and debug
-                mental models clearly.
-              </p>
-            </div>
-            <div className="border border-hairline bg-surface p-5">
-              <h3 className="font-serif text-lg font-semibold text-ink">
-                Collaborative Engineering
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-secondary">
-                From campus hackathon platforms to embedded hardware prototypes,
-                I enjoy building in small, focused teams where clear interfaces
-                and ownership matter.
-              </p>
-            </div>
+            {profile.beyondAcademics.map((item) => (
+              <div
+                key={item.title}
+                className="border border-hairline bg-surface p-5"
+              >
+                <h3 className="font-serif text-lg font-semibold text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -130,10 +120,10 @@ export default function About() {
             <div className="flex flex-col justify-between gap-4 border border-hairline bg-surface p-6 sm:flex-row sm:items-center">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-ink">
-                  Curriculum Vitae / Resume
+                  {pages.about.resumeSection.title}
                 </h2>
                 <p className="mt-1 text-sm text-secondary">
-                  A concise summary of education, projects, and experience.
+                  {pages.about.resumeSection.description}
                 </p>
               </div>
               <ResumeButton />

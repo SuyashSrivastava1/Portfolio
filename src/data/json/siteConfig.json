@@ -1,0 +1,27 @@
+{
+  "site": {
+    "baseUrl": "https://suyashsrivastava.com"
+  },
+  "tabs": {
+    "research": true,
+    "projects": true,
+    "experience": true,
+    "credentials": true,
+    "about": true,
+    "contact": true
+  },
+  "homeSections": {
+    "showIntroduction": true,
+    "showResearchInterests": true,
+    "showFeaturedProjects": true,
+    "showResearchSnapshot": true,
+    "showExperienceSnapshot": true,
+    "showCurrentlyExploring": true,
+    "showContactCta": true
+  },
+  "features": {
+    "showProfilePhoto": true,
+    "showResumeButton": true,
+    "showCgpa": false
+  }
+}

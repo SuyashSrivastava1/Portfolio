@@ -1,27 +1,20 @@
 import { useMemo, useState } from 'react';
 import { PageTransition } from '../components/PageTransition';
 import { ProjectCard } from '../components/ProjectCard';
+import { pages } from '../data/pages';
 import { projects } from '../data/projects';
 import { getVisibleItems } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import type { ProjectCategory } from '../types';
 
-const CATEGORIES: Array<'All' | ProjectCategory> = [
-  'All',
-  'Software Development',
-  'Web Development',
-  'Embedded Systems',
-  'Research',
-  'Academic Projects',
-];
-
 export default function Projects() {
   useDocumentMeta({
-    title: 'Projects',
-    description:
-      'Software systems, web platforms, embedded hardware, and academic engineering projects by Suyash Srivastava.',
+    title: pages.projects.meta.title,
+    description: pages.projects.meta.description,
     path: '/projects',
   });
+
+  const categories = pages.projects.categories;
 
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
   const visibleProjects = useMemo(() => getVisibleItems(projects), []);
@@ -41,14 +34,13 @@ export default function Projects() {
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
         <header className="max-w-3xl border-b border-hairline pb-10">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Engineering &amp; Systems
+            {pages.projects.header.eyebrow}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Projects
+            {pages.projects.header.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-secondary">
-            Verified software, web, and embedded systems projects from my public
-            repositories, with structured engineering case studies.
+            {pages.projects.header.description}
           </p>
         </header>
 
@@ -58,7 +50,7 @@ export default function Projects() {
           aria-label="Project categories"
           className="mt-8 flex flex-wrap gap-2"
         >
-          {CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const count = getCount(category);
             const active = selectedCategory === category;
             return (
@@ -90,7 +82,7 @@ export default function Projects() {
         ) : (
           <div className="mt-8 border border-hairline bg-surface p-8 text-center">
             <p className="text-sm text-secondary">
-              No projects are currently listed under {selectedCategory}.
+              {pages.projects.emptyPrefix} {selectedCategory}.
             </p>
           </div>
         )}

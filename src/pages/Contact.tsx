@@ -1,13 +1,17 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
+import { pages } from '../data/pages';
 import { profile } from '../data/profile';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
+function formatHandle(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+}
+
 export default function Contact() {
   useDocumentMeta({
-    title: 'Contact',
-    description:
-      'Get in touch with Suyash Srivastava for research, software engineering, and technical collaboration.',
+    title: pages.contact.meta.title,
+    description: pages.contact.meta.description,
     path: '/contact',
   });
 
@@ -16,14 +20,13 @@ export default function Contact() {
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
         <header className="max-w-2xl border-b border-hairline pb-10">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Get in Touch
+            {pages.contact.header.eyebrow}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Let&apos;s connect.
+            {pages.contact.header.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Open to meaningful conversations around research, software
-            engineering, technical projects, and collaboration.
+            {pages.contact.header.description}
           </p>
         </header>
 
@@ -36,7 +39,7 @@ export default function Contact() {
               <Mail className="h-5 w-5 text-accent" aria-hidden="true" />
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  Email
+                  {pages.contact.labels.email}
                 </p>
                 <p className="mt-0.5 text-base font-medium text-ink group-hover:text-accent">
                   {profile.email}
@@ -59,10 +62,10 @@ export default function Contact() {
               <Github className="h-5 w-5 text-accent" aria-hidden="true" />
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  GitHub
+                  {pages.contact.labels.github}
                 </p>
                 <p className="mt-0.5 text-base font-medium text-ink group-hover:text-accent">
-                  github.com/SuyashSrivastava1
+                  {formatHandle(profile.github)}
                 </p>
               </div>
             </div>
@@ -82,10 +85,10 @@ export default function Contact() {
               <Linkedin className="h-5 w-5 text-accent" aria-hidden="true" />
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  LinkedIn
+                  {pages.contact.labels.linkedin}
                 </p>
                 <p className="mt-0.5 text-base font-medium text-ink group-hover:text-accent">
-                  linkedin.com/in/suyash-srivastava-00398b2b9
+                  {formatHandle(profile.linkedin)}
                 </p>
               </div>
             </div>
@@ -104,10 +107,10 @@ export default function Contact() {
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  Google Scholar
+                  {pages.contact.labels.googleScholar}
                 </p>
                 <p className="mt-0.5 text-base font-medium text-ink group-hover:text-accent">
-                  Google Scholar Profile
+                  {pages.contact.labels.googleScholarText}
                 </p>
               </div>
               <ArrowUpRight
@@ -126,10 +129,10 @@ export default function Contact() {
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                  ORCID
+                  {pages.contact.labels.orcid}
                 </p>
                 <p className="mt-0.5 text-base font-medium text-ink group-hover:text-accent">
-                  ORCID Record
+                  {pages.contact.labels.orcidText}
                 </p>
               </div>
               <ArrowUpRight

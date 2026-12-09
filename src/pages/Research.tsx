@@ -1,6 +1,7 @@
 import { PageTransition } from '../components/PageTransition';
 import { PublicationCard } from '../components/PublicationCard';
 import { SectionHeading } from '../components/SectionHeading';
+import { pages } from '../data/pages';
 import {
   futureResearchDirection,
   publications,
@@ -12,9 +13,8 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function Research() {
   useDocumentMeta({
-    title: 'Research',
-    description:
-      'Research interests, ongoing academic inquiry, and future direction of Suyash Srivastava at VIT Chennai.',
+    title: pages.research.meta.title,
+    description: pages.research.meta.description,
     path: '/research',
   });
 
@@ -28,23 +28,22 @@ export default function Research() {
         {/* 1. Introduction */}
         <header className="max-w-3xl border-b border-hairline pb-10">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Academic Inquiry
+            {pages.research.header.eyebrow}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Research
+            {pages.research.header.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
-            Exploring computational problems, algorithmic approaches, and the
-            systems that support practical software engineering.
+            {pages.research.header.description}
           </p>
         </header>
 
         {/* 2. Research Interests */}
         <section className="border-b border-hairline py-12">
           <SectionHeading
-            eyebrow="Areas of Study"
-            title="Research Interests"
-            description="Core topics I am studying through coursework, reading, and implementation."
+            eyebrow={pages.research.interestsSection.eyebrow}
+            title={pages.research.interestsSection.title}
+            description={pages.research.interestsSection.description}
           />
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -77,8 +76,8 @@ export default function Research() {
         {/* 3. Publications & Manuscripts */}
         <section className="border-b border-hairline py-12">
           <SectionHeading
-            eyebrow="Scholarly Record"
-            title="Publications & Manuscripts"
+            eyebrow={pages.research.publicationsSection.eyebrow}
+            title={pages.research.publicationsSection.title}
           />
 
           {visiblePublications.length > 0 ? (
@@ -90,9 +89,7 @@ export default function Research() {
           ) : (
             <div className="border border-hairline bg-surface p-6">
               <p className="text-sm leading-relaxed text-secondary">
-                No publications or manuscripts are publicly listed at this time.
-                Manuscripts are added here only after submission status is
-                verified and supervisor approval is secured.
+                {pages.research.publicationsSection.emptyNote}
               </p>
             </div>
           )}
@@ -102,8 +99,8 @@ export default function Research() {
         {visibleExperiences.length > 0 && (
           <section className="border-b border-hairline py-12">
             <SectionHeading
-              eyebrow="Investigations"
-              title="Research Experience"
+              eyebrow={pages.research.experienceSection.eyebrow}
+              title={pages.research.experienceSection.title}
             />
             <div className="space-y-6">
               {visibleExperiences.map((exp) => (
@@ -128,10 +125,33 @@ export default function Research() {
                     </div>
                     <div>
                       <dt className="font-mono text-xs uppercase text-muted">
+                        Motivation
+                      </dt>
+                      <dd className="mt-1">{exp.motivation}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-xs uppercase text-muted">
                         Methodology
                       </dt>
                       <dd className="mt-1">{exp.methodology}</dd>
                     </div>
+                    {exp.tools.length > 0 && (
+                      <div>
+                        <dt className="font-mono text-xs uppercase text-muted">
+                          Tools
+                        </dt>
+                        <dd className="mt-2 flex flex-wrap gap-1.5">
+                          {exp.tools.map((tool) => (
+                            <span
+                              key={tool}
+                              className="border border-hairline bg-subtle px-2 py-0.5 font-mono text-[11px] text-secondary"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    )}
                     <div>
                       <dt className="font-mono text-xs uppercase text-muted">
                         Individual Contribution
@@ -156,8 +176,8 @@ export default function Research() {
         {/* 5. Future Research Direction */}
         <section className="pt-12">
           <SectionHeading
-            eyebrow="Looking Ahead"
-            title="Future Research Direction"
+            eyebrow={pages.research.futureSection.eyebrow}
+            title={pages.research.futureSection.title}
           />
           <p className="max-w-3xl text-base leading-relaxed text-secondary">
             {futureResearchDirection}

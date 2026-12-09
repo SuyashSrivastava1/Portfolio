@@ -1,0 +1,234 @@
+{
+  "common": {
+    "resumeViewLabel": "View Resume",
+    "resumeComingSoonLabel": "Resume PDF (Coming Soon)",
+    "resumeUnavailableHint": "Place resume.pdf in public/documents/ and set resumeAvailable: true in src/data/json/profile.json",
+    "portraitPlaceholderLabel": "Portrait Placeholder",
+    "portraitPlaceholderHint": "Add photo in public/profile/"
+  },
+  "footer": {
+    "builtWith": "Built with React, TypeScript, and Tailwind CSS."
+  },
+  "home": {
+    "meta": {
+      "title": "Suyash Srivastava — Computer Science Undergraduate & Engineer",
+      "description": "Computer Science undergraduate at VIT Chennai, interested in algorithms, theoretical computer science, computer systems, and building practical software solutions."
+    },
+    "primaryCtaLabels": {
+      "projects": "Explore My Work",
+      "research": "Explore Research",
+      "about": "About Me"
+    },
+    "researchInterests": {
+      "eyebrow": "Research Focus",
+      "title": "Research Interests",
+      "description": "Foundational areas I am studying and exploring.",
+      "actionLabel": "View research page"
+    },
+    "featuredProjects": {
+      "eyebrow": "Selected Work",
+      "title": "Featured Projects",
+      "description": "Software systems, web platforms, and embedded hardware.",
+      "actionLabel": "All projects"
+    },
+    "researchSnapshot": {
+      "eyebrow": "Academic Inquiry",
+      "title": "Research & Manuscripts",
+      "emptySummary": "Currently focused on undergraduate coursework, literature review, and early-stage research exploration. Manuscripts are listed only after submission status verification and supervisor approval.",
+      "verifiedCountSuffix": "verified manuscript(s) listed.",
+      "actionLabel": "Explore Research"
+    },
+    "experienceSnapshot": {
+      "eyebrow": "Roles & Mentoring",
+      "title": "Experience",
+      "actionLabel": "Full timeline"
+    },
+    "currentlyExploring": {
+      "eyebrow": "Ongoing Learning",
+      "title": "What I Am Exploring",
+      "description": "Topics I am actively studying and building intuition around."
+    },
+    "contactCta": {
+      "title": "Let's connect.",
+      "description": "Interested in research, engineering, or meaningful technical collaboration? Feel free to get in touch.",
+      "emailLabel": "Email Me",
+      "linkedinLabel": "LinkedIn",
+      "githubLabel": "GitHub"
+    }
+  },
+  "research": {
+    "meta": {
+      "title": "Research",
+      "description": "Research interests, ongoing academic inquiry, and future direction of Suyash Srivastava at VIT Chennai."
+    },
+    "header": {
+      "eyebrow": "Academic Inquiry",
+      "title": "Research",
+      "description": "Exploring computational problems, algorithmic approaches, and the systems that support practical software engineering."
+    },
+    "interestsSection": {
+      "eyebrow": "Areas of Study",
+      "title": "Research Interests",
+      "description": "Core topics I am studying through coursework, reading, and implementation."
+    },
+    "publicationsSection": {
+      "eyebrow": "Scholarly Record",
+      "title": "Publications & Manuscripts",
+      "emptyNote": "No publications or manuscripts are publicly listed at this time. Manuscripts are added here only after submission status is verified and supervisor approval is secured."
+    },
+    "experienceSection": {
+      "eyebrow": "Investigations",
+      "title": "Research Experience"
+    },
+    "futureSection": {
+      "eyebrow": "Looking Ahead",
+      "title": "Future Research Direction"
+    }
+  },
+  "projects": {
+    "meta": {
+      "title": "Projects",
+      "description": "Software systems, web platforms, embedded hardware, and academic engineering projects by Suyash Srivastava."
+    },
+    "header": {
+      "eyebrow": "Engineering & Systems",
+      "title": "Projects",
+      "description": "Verified software, web, and embedded systems projects from my public repositories, with structured engineering case studies."
+    },
+    "categories": [
+      "All",
+      "Software Development",
+      "Web Development",
+      "Embedded Systems",
+      "Research",
+      "Academic Projects"
+    ],
+    "emptyPrefix": "No projects are currently listed under"
+  },
+  "projectDetails": {
+    "backLabel": "Back to projects",
+    "notFoundMeta": {
+      "title": "Project Not Found",
+      "description": "The requested project case study could not be found."
+    },
+    "sectionTitles": {
+      "overview": "1. Overview",
+      "problemStatement": "2. Problem Statement",
+      "motivation": "3. Motivation",
+      "solution": "4. Solution",
+      "architecture": "5. Architecture",
+      "technologyStack": "6. Technology Stack",
+      "individualContribution": "7. Individual Contribution",
+      "implementation": "8. Implementation",
+      "resultsAndLimitations": "9. Results and Limitations",
+      "links": "10. Links"
+    }
+  },
+  "experience": {
+    "meta": {
+      "title": "Experience",
+      "description": "Internships, university teaching assistantships, and technical mentoring experience of Suyash Srivastava."
+    },
+    "header": {
+      "eyebrow": "Roles & Teaching",
+      "title": "Experience",
+      "description": "Industry internships, university teaching assistantships, and collaborative engineering roles."
+    },
+    "types": [
+      "All",
+      "Internship",
+      "Teaching",
+      "Leadership",
+      "Other"
+    ],
+    "emptyPrefix": "No entries currently listed under"
+  },
+  "credentials": {
+    "meta": {
+      "title": "Credentials",
+      "description": "Archival learning directory of verified courses, certifications, workshops, and training programmes."
+    },
+    "header": {
+      "eyebrow": "Learning Archive",
+      "title": "Credentials",
+      "description": "Courses, university programmes, workshops, and training records. Entries are published only after verification and certificate archival."
+    },
+    "categories": [
+      "All",
+      "Programming",
+      "Computer Science",
+      "AI and Data Science",
+      "Embedded Systems",
+      "Research",
+      "Entrepreneurship and Business",
+      "Workshops and Training",
+      "Other"
+    ],
+    "emptyNote": "No verified credentials are publicly listed yet. Add verified entries in src/data/json/credentials.json with visible: true.",
+    "previewShowLabel": "Preview archive layout",
+    "previewHideLabel": "Hide template preview",
+    "sortNewestLabel": "Newest first",
+    "sortOldestLabel": "Oldest first",
+    "emptyCategoryPrefix": "No credentials found in",
+    "modalTemplateNotice": "Template Preview — Unverified. Replace with verified details and set visible: true in src/data/json/credentials.json."
+  },
+  "about": {
+    "meta": {
+      "title": "About",
+      "description": "Academic background, technical skills, and engineering philosophy of Suyash Srivastava at VIT Chennai."
+    },
+    "header": {
+      "eyebrow": "Background & Perspective",
+      "title": "About",
+      "description": ""
+    },
+    "educationSection": {
+      "eyebrow": "Education",
+      "title": "Academic Background"
+    },
+    "skillsSection": {
+      "eyebrow": "Tools & Foundations",
+      "title": "Technical Skills",
+      "description": "Languages, frameworks, and hardware platforms I work with."
+    },
+    "beyondAcademicsSection": {
+      "eyebrow": "Practice",
+      "title": "Beyond Academics"
+    },
+    "resumeSection": {
+      "title": "Curriculum Vitae / Resume",
+      "description": "A concise summary of education, projects, and experience."
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Get in touch with Suyash Srivastava for research, software engineering, and technical collaboration."
+    },
+    "header": {
+      "eyebrow": "Get in Touch",
+      "title": "Let's connect.",
+      "description": "Open to meaningful conversations around research, software engineering, technical projects, and collaboration."
+    },
+    "labels": {
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "googleScholar": "Google Scholar",
+      "orcid": "ORCID",
+      "googleScholarText": "Google Scholar Profile",
+      "orcidText": "ORCID Record"
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page Not Found",
+      "description": "The requested page could not be found."
+    },
+    "eyebrow": "404 · Not Found",
+    "title": "This page is not available.",
+    "description": "The route you requested does not exist or is currently hidden.",
+    "homeButtonLabel": "Return Home",
+    "projectsButtonLabel": "Browse Projects"
+  }
+}

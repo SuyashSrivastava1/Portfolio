@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ExternalLink, FileText, X } from 'lucide-react';
+import { pages } from '../data/pages';
 import type { CredentialItem } from '../types';
 
 interface CertificateModalProps {
@@ -69,8 +70,7 @@ export function CertificateModal({ credential, onClose }: CertificateModalProps)
 
         {credential.isTemplate && (
           <div className="mt-4 border border-hairline bg-accent-tint px-4 py-2.5 font-mono text-xs text-accent">
-            Template Preview — Unverified. Replace with verified details and set{' '}
-            <code>visible: true</code> in <code>src/data/credentials.ts</code>.
+            {pages.credentials.modalTemplateNotice}
           </div>
         )}
 

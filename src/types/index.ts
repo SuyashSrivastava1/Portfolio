@@ -7,6 +7,9 @@ export type TabKey =
   | 'contact';
 
 export interface SiteConfig {
+  site: {
+    baseUrl: string;
+  };
   tabs: Record<TabKey, boolean>;
   homeSections: {
     showIntroduction: boolean;
@@ -27,7 +30,7 @@ export interface SiteConfig {
 export interface VisibilityFlags {
   visible: boolean;
   featuredOnHome: boolean;
-  homeOrder?: number;
+  homeOrder?: number | null;
 }
 
 export interface NavItem {
@@ -46,8 +49,14 @@ export interface CurrentlyExploringItem {
   note: string;
 }
 
+export interface BeyondAcademicItem {
+  title: string;
+  description: string;
+}
+
 export interface ProfileData {
   name: string;
+  monogram: string;
   introLabel: string;
   affiliation: string;
   degree: string;
@@ -58,16 +67,18 @@ export interface ProfileData {
   heroDescription: string;
   introductionTitle: string;
   introductionParagraphs: string[];
+  academicFocusSummary: string;
   email: string;
   github: string;
   linkedin: string;
-  googleScholar?: string;
-  orcid?: string;
+  googleScholar?: string | null;
+  orcid?: string | null;
   resumePath: string;
   resumeAvailable: boolean;
-  photoUrl?: string;
+  photoUrl?: string | null;
   currentlyExploring: CurrentlyExploringItem[];
   skillGroups: SkillGroup[];
+  beyondAcademics: BeyondAcademicItem[];
 }
 
 export interface ResearchInterest extends VisibilityFlags {
@@ -89,11 +100,11 @@ export interface Publication extends VisibilityFlags {
   authors: string[];
   venue: string;
   year: number;
-  doi?: string;
+  doi?: string | null;
   status: PublicationStatus;
   abstract: string;
-  pdfUrl?: string;
-  officialUrl?: string;
+  pdfUrl?: string | null;
+  officialUrl?: string | null;
 }
 
 export interface ResearchExperience extends VisibilityFlags {
@@ -105,7 +116,14 @@ export interface ResearchExperience extends VisibilityFlags {
   tools: string[];
   individualContribution: string;
   currentStatus: string;
-  supervisorOrCollaborators?: string;
+  supervisorOrCollaborators?: string | null;
+}
+
+export interface ResearchData {
+  interests: ResearchInterest[];
+  publications: Publication[];
+  experiences: ResearchExperience[];
+  futureResearchDirection: string;
 }
 
 export type ProjectCategory =
@@ -121,16 +139,16 @@ export interface ProjectCaseStudy {
   motivation: string;
   solution: string;
   architecture: string;
-  architectureDiagram?: string;
+  architectureDiagram?: string | null;
   technologyStack: string[];
   individualContribution: string;
   implementation: string;
   resultsAndLimitations: string;
   links: {
-    github?: string;
-    liveDemo?: string;
-    documentation?: string;
-    relatedResearch?: string;
+    github?: string | null;
+    liveDemo?: string | null;
+    documentation?: string | null;
+    relatedResearch?: string | null;
   };
 }
 
@@ -141,10 +159,10 @@ export interface Project extends VisibilityFlags {
   category: ProjectCategory;
   techTags: string[];
   timeframe: string;
-  thumbnailUrl?: string;
-  githubUrl?: string;
-  liveDemoUrl?: string;
-  statusNote?: string;
+  thumbnailUrl?: string | null;
+  githubUrl?: string | null;
+  liveDemoUrl?: string | null;
+  statusNote?: string | null;
   caseStudy: ProjectCaseStudy;
 }
 
@@ -157,12 +175,12 @@ export interface ExperienceItem extends VisibilityFlags {
   organization: string;
   location: string;
   startDate: string;
-  endDate?: string;
+  endDate?: string | null;
   current: boolean;
-  statusNote?: string;
-  courseCode?: string;
-  courseTitle?: string;
-  term?: string;
+  statusNote?: string | null;
+  courseCode?: string | null;
+  courseTitle?: string | null;
+  term?: string | null;
   summary: string;
   responsibilities: string[];
   technologies?: string[];
@@ -194,10 +212,182 @@ export interface CredentialItem extends VisibilityFlags {
   type: CredentialType;
   completionDate: string;
   sortDate: string; // ISO YYYY-MM
-  credentialId?: string;
-  verificationUrl?: string;
-  imageUrl?: string;
-  pdfUrl?: string;
+  credentialId?: string | null;
+  verificationUrl?: string | null;
+  imageUrl?: string | null;
+  pdfUrl?: string | null;
   description: string;
   isTemplate?: boolean;
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export interface PageHeaderCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface PagesContent {
+  common: {
+    resumeViewLabel: string;
+    resumeComingSoonLabel: string;
+    resumeUnavailableHint: string;
+    portraitPlaceholderLabel: string;
+    portraitPlaceholderHint: string;
+  };
+  footer: {
+    builtWith: string;
+  };
+  home: {
+    meta: PageMeta;
+    primaryCtaLabels: {
+      projects: string;
+      research: string;
+      about: string;
+    };
+    researchInterests: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      actionLabel: string;
+    };
+    featuredProjects: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      actionLabel: string;
+    };
+    researchSnapshot: {
+      eyebrow: string;
+      title: string;
+      emptySummary: string;
+      verifiedCountSuffix: string;
+      actionLabel: string;
+    };
+    experienceSnapshot: {
+      eyebrow: string;
+      title: string;
+      actionLabel: string;
+    };
+    currentlyExploring: {
+      eyebrow: string;
+      title: string;
+      description: string;
+    };
+    contactCta: {
+      title: string;
+      description: string;
+      emailLabel: string;
+      linkedinLabel: string;
+      githubLabel: string;
+    };
+  };
+  research: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    interestsSection: {
+      eyebrow: string;
+      title: string;
+      description: string;
+    };
+    publicationsSection: {
+      eyebrow: string;
+      title: string;
+      emptyNote: string;
+    };
+    experienceSection: {
+      eyebrow: string;
+      title: string;
+    };
+    futureSection: {
+      eyebrow: string;
+      title: string;
+    };
+  };
+  projects: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    categories: Array<'All' | ProjectCategory>;
+    emptyPrefix: string;
+  };
+  projectDetails: {
+    backLabel: string;
+    notFoundMeta: PageMeta;
+    sectionTitles: {
+      overview: string;
+      problemStatement: string;
+      motivation: string;
+      solution: string;
+      architecture: string;
+      technologyStack: string;
+      individualContribution: string;
+      implementation: string;
+      resultsAndLimitations: string;
+      links: string;
+    };
+  };
+  experience: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    types: Array<'All' | ExperienceType>;
+    emptyPrefix: string;
+  };
+  credentials: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    categories: Array<'All' | CredentialCategory>;
+    emptyNote: string;
+    previewShowLabel: string;
+    previewHideLabel: string;
+    sortNewestLabel: string;
+    sortOldestLabel: string;
+    emptyCategoryPrefix: string;
+    modalTemplateNotice: string;
+  };
+  about: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    educationSection: {
+      eyebrow: string;
+      title: string;
+    };
+    skillsSection: {
+      eyebrow: string;
+      title: string;
+      description: string;
+    };
+    beyondAcademicsSection: {
+      eyebrow: string;
+      title: string;
+    };
+    resumeSection: {
+      title: string;
+      description: string;
+    };
+  };
+  contact: {
+    meta: PageMeta;
+    header: PageHeaderCopy;
+    labels: {
+      email: string;
+      github: string;
+      linkedin: string;
+      googleScholar: string;
+      orcid: string;
+      googleScholarText: string;
+      orcidText: string;
+    };
+  };
+  notFound: {
+    meta: PageMeta;
+    eyebrow: string;
+    title: string;
+    description: string;
+    homeButtonLabel: string;
+    projectsButtonLabel: string;
+  };
 }

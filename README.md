@@ -22,11 +22,26 @@ npm run build
 
 ---
 
+## Single-Source-of-Truth JSON Data (`src/data/json/`)
+
+All portfolio content, visibility flags, navigation items, and page copy live in `src/data/json/*.json` and are loaded through typed modules in `src/data/*.ts`:
+
+- `src/data/json/siteConfig.json` — Tab visibility, homepage section toggles, feature flags, and `site.baseUrl`
+- `src/data/json/navigation.json` — Navbar and footer route links
+- `src/data/json/profile.json` — Personal details, bio, contact links, skills, and currently exploring topics
+- `src/data/json/pages.json` — Page titles, section headings, descriptions, filter labels, and SEO metadata
+- `src/data/json/research.json` — Research interests, publications, research experiences, and future direction
+- `src/data/json/projects.json` — Projects and 10-section engineering case studies
+- `src/data/json/experience.json` — Internships, teaching assistantships, and leadership roles
+- `src/data/json/credentials.json` — Verified courses, certifications, workshops, and certificate modal metadata
+
+---
+
 ## Two-Layer Visibility & Homepage Curation System
 
 You can control which tabs, routes, and homepage items are publicly visible without editing any React components.
 
-### Layer 1: Central Visibility Config (`src/data/siteConfig.ts`)
+### Layer 1: Central Visibility Config (`src/data/json/siteConfig.json`)
 - **`tabs`**: Set any tab (`research`, `projects`, `experience`, `credentials`, `about`, `contact`) to `false` to:
   1. Remove it from the desktop Navbar, mobile navigation drawer, and Footer.
   2. Hide any Homepage section or CTA that depends on it.

@@ -1,4 +1,5 @@
 import { FileText } from 'lucide-react';
+import { pages } from '../data/pages';
 import { profile } from '../data/profile';
 import { siteConfig } from '../data/siteConfig';
 
@@ -25,7 +26,7 @@ export function ResumeButton({ variant = 'secondary' }: ResumeButtonProps) {
         className={baseClass}
       >
         <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-        <span>View Resume</span>
+        <span>{pages.common.resumeViewLabel}</span>
       </a>
     );
   }
@@ -33,10 +34,10 @@ export function ResumeButton({ variant = 'secondary' }: ResumeButtonProps) {
   return (
     <span
       className="inline-flex cursor-default items-center gap-2 rounded-md border border-hairline bg-subtle px-4 py-2.5 text-sm text-muted"
-      title="Place resume.pdf in public/documents/ and set resumeAvailable: true in src/data/profile.ts"
+      title={pages.common.resumeUnavailableHint}
     >
       <FileText className="h-4 w-4" aria-hidden="true" />
-      <span>Resume PDF (Coming Soon)</span>
+      <span>{pages.common.resumeComingSoonLabel}</span>
     </span>
   );
 }

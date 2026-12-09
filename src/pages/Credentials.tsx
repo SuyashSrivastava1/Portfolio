@@ -4,29 +4,19 @@ import { CertificateCard } from '../components/CertificateCard';
 import { CertificateModal } from '../components/CertificateModal';
 import { PageTransition } from '../components/PageTransition';
 import { credentials } from '../data/credentials';
+import { pages } from '../data/pages';
 import { getVisibleItems } from '../data/siteConfig';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import type { CredentialCategory, CredentialItem } from '../types';
 
-const CATEGORIES: Array<'All' | CredentialCategory> = [
-  'All',
-  'Programming',
-  'Computer Science',
-  'AI and Data Science',
-  'Embedded Systems',
-  'Research',
-  'Entrepreneurship and Business',
-  'Workshops and Training',
-  'Other',
-];
-
 export default function Credentials() {
   useDocumentMeta({
-    title: 'Credentials',
-    description:
-      'Archival learning directory of verified courses, certifications, workshops, and training programmes.',
+    title: pages.credentials.meta.title,
+    description: pages.credentials.meta.description,
     path: '/credentials',
   });
+
+  const categories = pages.credentials.categories;
 
   const [selectedCategory, setSelectedCategory] = useState<'All' | CredentialCategory>('All');
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
@@ -60,14 +50,13 @@ export default function Credentials() {
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
         <header className="max-w-3xl border-b border-hairline pb-10">
           <p className="font-mono text-xs uppercase tracking-wider text-muted">
-            Learning Archive
+            {pages.credentials.header.eyebrow}
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Credentials
+            {pages.credentials.header.title}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-secondary">
-            Courses, university programmes, workshops, and training records.
-            Entries are published only after verification and certificate archival.
+            {pages.credentials.header.description}
           </p>
         </header>
 
@@ -75,9 +64,7 @@ export default function Credentials() {
           <div className="mt-8 flex flex-col justify-between gap-4 border border-hairline bg-surface p-6 sm:flex-row sm:items-center">
             <div className="max-w-xl">
               <p className="text-sm leading-relaxed text-secondary">
-                No verified credentials are publicly listed yet. Add verified
-                entries in <code>src/data/credentials.ts</code> with{' '}
-                <code>visible: true</code>.
+                {pages.credentials.emptyNote}
               </p>
             </div>
             <button
@@ -85,7 +72,9 @@ export default function Credentials() {
               onClick={() => setPreviewTemplates((prev) => !prev)}
               className="shrink-0 border border-hairline bg-subtle px-3.5 py-2 font-mono text-xs text-ink transition-colors hover:border-strong"
             >
-              {previewTemplates ? 'Hide template preview' : 'Preview archive layout'}
+              {previewTemplates
+                ? pages.credentials.previewHideLabel
+                : pages.credentials.previewShowLabel}
             </button>
           </div>
         )}
@@ -99,7 +88,7 @@ export default function Credentials() {
                 aria-label="Credential categories"
                 className="flex flex-wrap gap-2"
               >
-                {CATEGORIES.map((category) => {
+                {categories.map((category) => {
                   const count = getCount(category);
                   const active = selectedCategory === category;
                   return (
@@ -129,7 +118,11 @@ export default function Credentials() {
                 className="inline-flex shrink-0 items-center gap-1.5 self-start border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-secondary transition-colors hover:border-strong hover:text-ink"
               >
                 <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{sortOrder === 'newest' ? 'Newest first' : 'Oldest first'}</span>
+                <span>
+                  {sortOrder === 'newest'
+                    ? pages.credentials.sortNewestLabel
+                    : pages.credentials.sortOldestLabel}
+                </span>
               </button>
             </div>
 
@@ -147,7 +140,7 @@ export default function Credentials() {
             ) : (
               <div className="mt-8 border border-hairline bg-surface p-8 text-center">
                 <p className="text-sm text-secondary">
-                  No credentials found in {selectedCategory}.
+                  {pages.credentials.emptyCategoryPrefix} {selectedCategory}.
                 </p>
               </div>
             )}

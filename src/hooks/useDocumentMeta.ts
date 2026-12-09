@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
+import { profile } from '../data/profile';
+import { siteConfig } from '../data/siteConfig';
 
 interface DocumentMetaOptions {
   title: string;
   description: string;
   path?: string;
 }
-
-// Placeholder domain until suyashsrivastava.com is purchased
-const BASE_URL = 'https://suyashsrivastava.com';
 
 function upsertMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -21,10 +20,11 @@ function upsertMeta(selector: string, attr: 'name' | 'property', key: string, co
 
 export function useDocumentMeta({ title, description, path = '/' }: DocumentMetaOptions) {
   useEffect(() => {
-    const fullTitle = title.includes('Suyash Srivastava')
+    const baseUrl = siteConfig.site.baseUrl.replace(/\/$/, '');
+    const fullTitle = title.includes(profile.name)
       ? title
-      : `${title} — Suyash Srivastava`;
-    const canonicalUrl = `${BASE_URL}${path === '/' ? '/' : path}`;
+      : `${title} — ${profile.name}`;
+    const canonicalUrl = `${baseUrl}${path === '/' ? '/' : path}`;
 
     document.title = fullTitle;
     upsertMeta('meta[name="description"]', 'name', 'description', description);

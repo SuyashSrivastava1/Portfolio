@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, FileText } from 'lucide-react';
+import { profile } from '../data/profile';
 import type { Publication } from '../types';
 
 interface PublicationCardProps {
@@ -26,7 +27,7 @@ export function PublicationCard({ publication }: PublicationCardProps) {
         {publication.authors.map((author, idx) => (
           <span key={author}>
             {idx > 0 && ', '}
-            {author === 'Suyash Srivastava' ? (
+            {author === profile.name ? (
               <strong className="font-semibold text-ink">{author}</strong>
             ) : (
               author

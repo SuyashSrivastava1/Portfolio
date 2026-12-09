@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, BookOpen, FileText, Github } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { PageTransition } from '../components/PageTransition';
+import { pages } from '../data/pages';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import NotFound from './NotFound';
@@ -10,10 +11,10 @@ export default function ProjectDetails() {
   const project = projects.find((p) => p.slug === slug && p.visible);
 
   useDocumentMeta({
-    title: project ? project.title : 'Project Not Found',
+    title: project ? project.title : pages.projectDetails.notFoundMeta.title,
     description: project
       ? project.summary
-      : 'The requested project case study could not be found.',
+      : pages.projectDetails.notFoundMeta.description,
     path: slug ? `/projects/${slug}` : '/projects',
   });
 
@@ -22,12 +23,13 @@ export default function ProjectDetails() {
   }
 
   const { caseStudy } = project;
+  const titles = pages.projectDetails.sectionTitles;
 
   const sections = [
-    { title: '1. Overview', content: caseStudy.overview },
-    { title: '2. Problem Statement', content: caseStudy.problemStatement },
-    { title: '3. Motivation', content: caseStudy.motivation },
-    { title: '4. Solution', content: caseStudy.solution },
+    { title: titles.overview, content: caseStudy.overview },
+    { title: titles.problemStatement, content: caseStudy.problemStatement },
+    { title: titles.motivation, content: caseStudy.motivation },
+    { title: titles.solution, content: caseStudy.solution },
   ];
 
   return (
@@ -38,7 +40,7 @@ export default function ProjectDetails() {
           className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to projects</span>
+          <span>{pages.projectDetails.backLabel}</span>
         </Link>
 
         <header className="mt-6 border-b border-hairline pb-8">
@@ -98,7 +100,7 @@ export default function ProjectDetails() {
           {/* 5. Architecture */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              5. Architecture
+              {titles.architecture}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-secondary">
               {caseStudy.architecture}
@@ -118,7 +120,7 @@ export default function ProjectDetails() {
           {/* 6. Technology Stack */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              6. Technology Stack
+              {titles.technologyStack}
             </h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {caseStudy.technologyStack.map((tech) => (
@@ -135,7 +137,7 @@ export default function ProjectDetails() {
           {/* 7. Individual Contribution */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              7. Individual Contribution
+              {titles.individualContribution}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-secondary">
               {caseStudy.individualContribution}
@@ -145,7 +147,7 @@ export default function ProjectDetails() {
           {/* 8. Implementation */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              8. Implementation
+              {titles.implementation}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-secondary">
               {caseStudy.implementation}
@@ -155,7 +157,7 @@ export default function ProjectDetails() {
           {/* 9. Results and Limitations */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              9. Results and Limitations
+              {titles.resultsAndLimitations}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-secondary">
               {caseStudy.resultsAndLimitations}
@@ -165,7 +167,7 @@ export default function ProjectDetails() {
           {/* 10. Links */}
           <section className="py-8">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              10. Links
+              {titles.links}
             </h2>
             <div className="mt-4 flex flex-wrap gap-4">
               {caseStudy.links.github && (

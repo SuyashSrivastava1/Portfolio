@@ -1,0 +1,36 @@
+[
+  {
+    "label": "Home",
+    "path": "/"
+  },
+  {
+    "label": "Research",
+    "path": "/research",
+    "tabKey": "research"
+  },
+  {
+    "label": "Projects",
+    "path": "/projects",
+    "tabKey": "projects"
+  },
+  {
+    "label": "Experience",
+    "path": "/experience",
+    "tabKey": "experience"
+  },
+  {
+    "label": "Credentials",
+    "path": "/credentials",
+    "tabKey": "credentials"
+  },
+  {
+    "label": "About",
+    "path": "/about",
+    "tabKey": "about"
+  },
+  {
+    "label": "Contact",
+    "path": "/contact",
+    "tabKey": "contact"
+  }
+]
