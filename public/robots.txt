@@ -1,0 +1,5 @@
+# Update Sitemap URL after purchasing suyashsrivastava.com
+User-agent: *
+Allow: /
+
+Sitemap: https://suyashsrivastava.com/sitemap.xml

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Suyash Srivastava Portfolio">
+  <rect width="1200" height="630" fill="#FAF9F6" />
+  <rect x="64" y="64" width="1072" height="502" fill="none" stroke="#E4E2DC" stroke-width="2" />
+  <line x1="120" y1="170" x2="220" y2="170" stroke="#2B5B84" stroke-width="3" />
+  <text x="120" y="150" font-family="monospace" font-size="20" fill="#6B7485" letter-spacing="0.08em">
+    COMPUTER SCIENCE UNDERGRADUATE · VIT CHENNAI
+  </text>
+  <text x="120" y="275" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="600" fill="#141C2B">
+    Suyash Srivastava
+  </text>
+  <text x="120" y="350" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#525B6B">
+    Exploring Computer Science through Research and Engineering.
+  </text>
+  <text x="120" y="485" font-family="monospace" font-size="20" fill="#2B5B84">
+    suyashsrivastava.com
+  </text>
+</svg>
