@@ -11,8 +11,7 @@
     "liveDemoUrl": null,
     "statusNote": null,
     "visible": true,
-    "featuredOnHome": true,
-    "homeOrder": 1,
+    "featuredOnHome": false,
     "caseStudy": {
       "overview": "Karuna is a full-stack disaster relief coordination platform built to organize post-disaster logistics across relief camps, medical personnel, pharmacies, drivers, and donors.",
       "problemStatement": "During post-disaster relief operations, coordinating patient triage, medical supply fulfillment, volunteer track assignment, and in-kind donations across multiple camps is fragmented and error-prone.",
@@ -120,6 +119,46 @@
         "github": "https://github.com/SuyashSrivastava1/Smart-Necklace",
         "liveDemo": null,
         "documentation": null,
+        "relatedResearch": null
+      }
+    }
+  },
+  {
+    "slug": "git-ship",
+    "title": "git-ship",
+    "summary": "Lightweight, zero-dependency Git subcommand published on npm (@suyash15/git-ship) that stages all changes, commits, and pushes the current branch in one step.",
+    "category": "Software Development",
+    "techTags": ["Node.js", "JavaScript", "Git CLI", "npm", "Shell"],
+    "timeframe": "December 2026",
+    "thumbnailUrl": null,
+    "githubUrl": "https://github.com/SuyashSrivastava1/git-ship",
+    "liveDemoUrl": "https://www.npmjs.com/package/@suyash15/git-ship",
+    "statusNote": null,
+    "visible": true,
+    "featuredOnHome": true,
+    "homeOrder": 1,
+    "caseStudy": {
+      "overview": "git-ship (@suyash15/git-ship) is a zero-dependency Node.js CLI and Git subcommand that stages all working-tree changes, commits them when staged changes exist, and pushes the active branch to its configured remote with upstream tracking in a single command.",
+      "problemStatement": "Routine Git workflows repeatedly require chaining `git add -A`, `git commit`, and `git push -u`, while handling edge cases like clean staging trees, unborn initial branches, missing upstream tracking, and cross-platform shell differences.",
+      "motivation": "Package a fast, portable, zero-dependency command that integrates natively as `git ship` across Windows (PowerShell, Command Prompt, Git Bash), macOS, and Linux, alongside a pure Git alias alternative for environments without Node.js.",
+      "solution": "Exposes `bin/git-ship.js` via npm's `bin` mapping so placing `git-ship` on `PATH` lets Git invoke it directly as `git ship` (or `npx @suyash15/git-ship`). Accepts optional unquoted commit messages (defaulting to \"changes\"), resolves the active branch and remote automatically, skips empty commits cleanly, and pushes with `-u` upstream tracking.",
+      "architecture": "Single-file CommonJS CLI (`bin/git-ship.js`) using only Node.js built-ins (`child_process.spawnSync` and `path`), verified by an automated integration test suite (`test/git-ship.test.js`) built on `node:test` and `node:assert/strict` against ephemeral local and bare Git repositories.",
+      "architectureDiagram": null,
+      "technologyStack": [
+        "Node.js (>=18)",
+        "JavaScript (CommonJS)",
+        "Git Subcommand CLI",
+        "node:test",
+        "npm (@suyash15/git-ship)",
+        "POSIX Shell (Git Alias)"
+      ],
+      "individualContribution": "Authored the CLI implementation, cross-platform Git subcommand packaging, automated `node:test` suite, README documentation, and public npm package release (`@suyash15/git-ship`).",
+      "implementation": "Uses `git symbolic-ref --short -q HEAD` to reject detached HEAD states, resolves `branch.<current>.remote` with fallback to the first configured remote, distinguishes unborn repositories (`git status --porcelain`) from existing histories (`git diff --cached --quiet`) to avoid empty-commit failures, and tests LF line endings and `#!/usr/bin/env node` shebang for cross-platform portability.",
+      "resultsAndLimitations": "Published publicly on npm as `@suyash15/git-ship` v1.0.0 under the MIT license with automated tests covering initial commits, custom messages, clean trees, detached HEAD, missing remotes, and non-Git directories. Intentionally stages all tracked and untracked files (`git add -A`) without interactive hunk selection; requires Node.js >= 18 unless using the documented Git alias.",
+      "links": {
+        "github": "https://github.com/SuyashSrivastava1/git-ship",
+        "liveDemo": "https://www.npmjs.com/package/@suyash15/git-ship",
+        "documentation": "https://github.com/SuyashSrivastava1/git-ship#readme",
         "relatedResearch": null
       }
     }
